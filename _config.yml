@@ -1,0 +1,49 @@
+title: "Hongyu Gu's Homepage"
+description: "Hongyu Gu studies nonlinear partial differential equations, inverse problems, scientific machine learning, and the mathematical foundations of AI at USTC."
+url: "https://atom525.github.io"
+baseurl: "/AgoniE-Gu"
+repository: "atom525/AgoniE-Gu"
+lang: en
+timezone: Asia/Shanghai
+
+author:
+  name: "Hongyu Gu"
+  avatar: "/images/avatar.jpg"
+  bio: "University of Science and Technology of China"
+  interests: "Nonlinear PDEs, inverse problems, and scientific machine learning."
+  location: "Hefei, China"
+  email: "ustc_23ghy@mail.ustc.edu.cn"
+  github: "atom525"
+  notes: "https://atom525.github.io/"
+
+include: ["_pages"]
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - .bundle
+  - .github
+  - scripts
+encoding: utf-8
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  entity_output: as_char
+sass:
+  sass_dir: _sass
+  style: compressed
+plugins:
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
+      author_profile: true

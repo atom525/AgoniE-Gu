@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    {% include head.html %}
+  </head>
+  <body id="about-me">
+    <a class="skip-to-content" href="#content">Skip to content</a>
+    {% include masthead.html %}
+    <main id="main">
+      {% include sidebar.html %}
+      <article class="page" id="content">
+        <div class="page__inner-wrap">
+          <div class="page__content">
+            {{ content }}
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div>
+        <span>&copy; {{ site.time | date: '%Y' }} {{ site.author.name }} · <a href="https://github.com/RayeRen/acad-homepage.github.io">AcadHomepage</a> / <a href="https://jekyllrb.com/">Jekyll</a></span>
+        <a href="#about-me">Back to top ↑</a>
+      </div>
+    </footer>
+    <script src="{{ '/assets/js/navigation.js' | relative_url }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{% assign author = site.author %}
+<div itemscope itemtype="https://schema.org/Person" class="profile_box">
+  <div class="author__avatar">
+    <img src="{{ author.avatar | relative_url }}" width="720" height="720" itemprop="image"
+         alt="A white cat wearing a red scarf and carrying a bouquet">
+  </div>
+  <div class="author__content">
+    <h1 class="author__name" itemprop="name">{{ author.name }}</h1>
+    <p class="author__bio" itemprop="affiliation">{{ author.bio }}</p>
+  </div>
+  <div class="author__urls-wrapper">
+    <p class="research-areas">{{ author.interests }}</p>
+    <ul class="author__urls">
+      <li><i class="fas fa-fw fa-map-marker-alt" aria-hidden="true"></i> {{ author.location }}</li>
+      <li><a itemprop="email" href="mailto:{{ author.email }}" title="{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> Email</a></li>
+      <li><a itemprop="sameAs" href="https://github.com/{{ author.github }}"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+      <li><a href="{{ author.notes }}"><i class="fas fa-fw fa-book" aria-hidden="true"></i> Math Notes</a></li>
+    </ul>
+  </div>
+</div>

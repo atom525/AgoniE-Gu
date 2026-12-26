@@ -1,0 +1,27 @@
+/*! Font Awesome Free 5.5.0 — https://fontawesome.com/license/free
+ *  Fonts under SIL OFL 1.1. See assets/fonts/LICENSE.txt. */
+@font-face {
+  font-family: "FA Solid";
+  font-weight: 900;
+  font-display: swap;
+  src: url("../fonts/fa-solid-900.woff2") format("woff2");
+}
+@font-face {
+  font-family: "FA Brands";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/fa-brands-400.woff2") format("woff2");
+}
+.fa-fw {
+  display: inline-block;
+  text-align: center;
+  width: 1.18em;
+  font-style: normal;
+  line-height: 1;
+}
+.fas { font-family: "FA Solid"; font-weight: 900; }
+.fab { font-family: "FA Brands"; font-weight: 400; }
+.fa-map-marker-alt:before { content: "\f3c5"; }
+.fa-envelope:before { content: "\f0e0"; }
+.fa-github:before { content: "\f09b"; }
+.fa-book:before { content: "\f02d"; }

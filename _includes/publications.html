@@ -1,0 +1,15 @@
+{% assign me = site.author.name | escape %}
+{% assign my_name = me | prepend: '<strong>' | append: '</strong>' %}
+<ul class="papers">
+{% for paper in include.papers %}
+  <li>
+    {{ paper.authors | escape | replace: me, my_name }}. “{{ paper.title | escape }}”
+    {% if paper.venue %}<em>{{ paper.venue | escape }}</em>{% if paper.detail %}, {% endif %}{% endif %}{{ paper.detail | escape }}.
+    {% if paper.equal %}<small>(*Equal contribution)</small>{% endif %}
+    {% if paper.doi %}<span class="paper-link">[<a href="https://doi.org/{{ paper.doi }}" aria-label="DOI for {{ paper.title | escape }}">DOI</a>]</span>{% endif %}
+    {% if paper.arxiv %}<span class="paper-link">[<a href="https://arxiv.org/abs/{{ paper.arxiv }}" aria-label="arXiv abstract for {{ paper.title | escape }}">arXiv</a>]</span>
+    <span class="paper-link">[<a href="https://arxiv.org/pdf/{{ paper.arxiv }}" aria-label="PDF of {{ paper.title | escape }}">PDF</a>]</span>{% endif %}
+    {% if paper.project %}<span class="paper-link">[<a href="{{ paper.project }}" aria-label="Project website for {{ paper.title | escape }}">Website</a>]</span>{% endif %}
+  </li>
+{% endfor %}
+</ul>

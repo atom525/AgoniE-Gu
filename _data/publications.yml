@@ -1,0 +1,51 @@
+# Keep the author's name as plain text. The template bolds it automatically.
+published:
+  - title: "Puiseux transverse instability of Townes line solitons in the three-dimensional hyperbolic nonlinear Schrödinger equation"
+    authors: "Hongyu Gu"
+    venue: "Physics Letters A"
+    detail: "598, 132197 (2026)"
+    doi: "10.1016/j.physleta.2026.132197"
+
+  - title: "Universal Stability of Multipower Nonlinear Schrödinger Solitary Waves: A Sharp Exponent Threshold"
+    authors: "Hongyu Gu"
+    venue: "Studies in Applied Mathematics"
+    detail: "157(5), e70330 (2026)"
+    doi: "10.1111/sapm.70330"
+
+  - title: "Revisiting Graph Collaborative Filtering: A Propagator-Conditioned Optimization Perspective"
+    authors: "Lingfeng Liu*, Hongyu Gu*, Ying Sun, Shijin Wang, Chao Wang"
+    venue: "AAAI 2027"
+    detail: "Main Technical Track"
+    arxiv: "2612.09108"
+    equal: true
+
+  - title: "How Should Reasoning Be Organized in a Transformer's Latent Space?"
+    authors: "Hongyu Gu, Chang Liu, Jingwen Fu"
+    venue: "ICLR 2027"
+    arxiv: "2609.13747"
+
+  - title: "Large Knowledge Model: A Knowledge Foundation for Agentic Science at Scale"
+    authors: "Yuan Huang, Sihan Hu, Hongyu Gu, et al."
+    venue: "ICLR 2027"
+    arxiv: "2609.27297"
+    project: "https://lkm.bohrium.com/"
+
+  - title: "Whose Memory Is It? Scope-Aware Commit Rules for Long-Term LLM Memory"
+    authors: "Hongyu Gu, Xinchang Li"
+    venue: "NeurIPS 2026"
+    detail: "LP4FM Workshop, poster"
+    arxiv: "2610.09008"
+
+manuscripts:
+  - title: "Weak nonlocality binds gray solitons through an evanescent-wave resonance"
+    authors: "Hongyu Gu"
+    detail: "In revision"
+
+  - title: "Density-space conjugacy links subharmonic growth and coexistence folds in active Cahn–Hilliard theory"
+    authors: "Hongyu Gu"
+    detail: "Under review"
+
+  - title: "From Relevance to Execution Utility: Reward-Aware Dynamic Execution Gating for Skill-Based LLM Agents"
+    authors: "Liang He, Jingbo Wen, Hongyu Gu, Hao Li, Haoyu Wang, Yixiong Chen, Kangning Cui, Xilu Wang"
+    detail: "Under review"
+    arxiv: "2608.09168"

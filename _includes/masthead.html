@@ -1,0 +1,19 @@
+<header class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Main navigation">
+        {% capture links %}{% for link in site.data.navigation.main %}
+          <li class="masthead__menu-item"><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {% endfor %}{% endcapture %}
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg"><a href="#about-me">Homepage</a></li>
+          {{ links }}
+        </ul>
+        <details class="mobile-nav">
+          <summary>Menu <span aria-hidden="true"></span></summary>
+          <ul>{{ links }}</ul>
+        </details>
+      </nav>
+    </div>
+  </div>
+</header>
