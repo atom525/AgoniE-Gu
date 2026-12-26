@@ -1,14 +1,15 @@
 # Hongyu Gu
 
-[Academic homepage](https://atom525.github.io/AgoniE-Gu/) · [Study materials](https://atom525.github.io/)
+[Academic homepage](https://atom525.github.io/AgoniE-Gu/) · [Math Notes](https://atom525.github.io/AgoniE-Gu/#math-notes)
 
-This site uses [Jekyll](https://jekyllrb.com/) and [AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io/tree/2cc1577eeaf2f74dede6d016a70722dbd409ea2f). GitHub Pages builds the root of the `main` branch whenever a commit is pushed. The study materials are hosted in a separate repository.
+This site uses [Jekyll](https://jekyllrb.com/) and [AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io/tree/2cc1577eeaf2f74dede6d016a70722dbd409ea2f). GitHub Pages builds the root of the `main` branch whenever a commit is pushed.
 
 ## Editing the site
 
 | Content | File |
 | --- | --- |
-| Biography, news, awards, education, experience, study materials | [`_pages/about.md`](_pages/about.md) |
+| Biography, news, awards, education, experience | [`_pages/about.md`](_pages/about.md) |
+| Math Notes, course materials and external resources | [`_data/notes.yml`](_data/notes.yml) |
 | Publication records and manuscript status | [`_data/publications.yml`](_data/publications.yml) |
 | Profile, email, GitHub account, site address | [`_config.yml`](_config.yml) |
 | Avatar | [`images/avatar.jpg`](images/avatar.jpg) |
@@ -16,6 +17,10 @@ This site uses [Jekyll](https://jekyllrb.com/) and [AcadHomepage](https://github
 | Responsive layout and typography | [`_sass/_profile.scss`](_sass/_profile.scss) |
 
 Use section IDs that match the navigation anchors. For a new paper, copy a record in the appropriate bibliography list and retain the quotation marks around arXiv identifiers. The page automatically highlights the name in `author.name`.
+
+## Math Notes
+
+The catalogue is part of the homepage. In `_data/notes.yml`, add a record to a subject and group. Use the six-character code at the end of the EasyLink URL as the quoted `id`. Set `title` and optionally `by` and `tags` for search. File counts update automatically. The reader loads one share on demand and unloads it when closed. Archived shares display the provider’s restore control. The course websites are listed separately under `links`.
 
 ## Local preview
 

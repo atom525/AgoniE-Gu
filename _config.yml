@@ -14,7 +14,7 @@ author:
   location: "Hefei, China"
   email: "ustc_23ghy@mail.ustc.edu.cn"
   github: "atom525"
-  notes: "https://atom525.github.io/"
+  notes: "#math-notes"
 
 include: ["_pages"]
 exclude:

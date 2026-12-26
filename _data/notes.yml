@@ -1,0 +1,103 @@
+# Each id is the public sharing code from the original resource list.
+subjects:
+  - name: Analysis & PDEs
+    zh: 分析与微分方程
+    groups:
+      - name: Differential equations
+        zh: 微分方程
+        items:
+          - { id: "7qo47j", title: "偏微分方程的零点集", by: "USTC Summer School · 2025", tags: "暑期学校 讲义 PDE Summer School" }
+          - { id: "tslvvk", title: "常微分方程", by: "柳彬", tags: "ODE" }
+          - { id: "6ih3ag", title: "偏微分方程", by: "周蜀林", tags: "PDE" }
+          - { id: "tzsgb8", title: "Partial Differential Equations", by: "L. C. Evans · 2nd ed.", tags: "Evans 偏微分方程 第二版 PDE" }
+      - name: Princeton Lectures in Analysis
+        zh: Stein 分析四讲
+        items:
+          - { id: "nk71hn", title: "Fourier Analysis", by: "Stein & Shakarchi · I", tags: "傅里叶分析 Fourier" }
+          - { id: "jv17ef", title: "Complex Analysis", by: "Stein & Shakarchi · II", tags: "复分析 复变函数" }
+          - { id: "djgshz", title: "Real Analysis", by: "Stein & Shakarchi · III", tags: "实分析 实变函数" }
+          - { id: "2ehum7", title: "Functional Analysis", by: "Stein & Shakarchi · IV", tags: "泛函分析" }
+      - name: Mathematical analysis
+        zh: 数学分析
+        items:
+          - { id: "4g7cau", title: "数学分析讲义 · 第一册", by: "程艺、陈卿、李平" }
+          - { id: "ringsg", title: "数学分析讲义 · 第二册", by: "程艺、陈卿、李平" }
+          - { id: "5hr6a8", title: "数学分析习题课讲义 · 上册", by: "谢惠民" }
+          - { id: "hkneoy", title: "数学分析习题课讲义 · 下册", by: "谢惠民" }
+          - { id: "czk67g", title: "数学分析习题课讲义 · 答案", by: "谢惠民", tags: "习题解答 solutions" }
+          - { id: "3iuite", title: "Principles of Mathematical Analysis", by: "Walter Rudin", tags: "数学分析原理 英文版" }
+          - { id: "20o0r2", title: "数学分析原理 · 习题解答", by: "Walter Rudin", tags: "答案 solutions" }
+      - name: Real and complex analysis
+        zh: 实分析与复分析
+        items:
+          - { id: "q3qur2", title: "实变函数论", by: "周民强", tags: "real analysis" }
+          - { id: "yw3hbr", title: "实变函数解题指南", by: "周民强", tags: "real analysis 习题" }
+          - { id: "iq5t3g", title: "实分析中的反例", by: "汪林", tags: "counterexamples" }
+          - { id: "n4z6fq", title: "复变函数", by: "史济怀", tags: "complex analysis" }
+
+  - name: Geometry & Topology
+    zh: 几何与拓扑
+    groups:
+      - name: Geometry and manifolds
+        zh: 几何基础与微分流形
+        items:
+          - { id: "6j9u8f", title: "几何学基础", by: "2023 年版" }
+          - { id: "2h0pky", title: "流形与几何初步", by: "梅加强", tags: "微分流形 manifolds" }
+      - name: Differential geometry
+        zh: 古典微分几何
+        items:
+          - { id: "svk6oi", title: "微分几何", by: "陈卿" }
+          - { id: "a301c3", title: "古典微分几何", by: "SDU · 2024" }
+          - { id: "m2qy13", title: "Differential Geometry of Curves and Surfaces", by: "M. P. do Carmo", tags: "曲线与曲面的微分几何" }
+
+  - name: Probability & Stochastic Processes
+    zh: 概率论与随机过程
+    groups:
+      - name: Lectures and textbooks
+        zh: 讲义与教材
+        items:
+          - { id: "hh2ypo", title: "概率论习题课讲义", by: "2022 秋、2023 春", tags: "概率统计 习题" }
+          - { id: "1qxs09", title: "Probability and Random Processes", by: "2001 · English", tags: "英文版" }
+          - { id: "wsjd7x", title: "Brownian Motion, Martingales, and Stochastic Calculus", by: "GTM 274", tags: "布朗运动 鞅 随机微积分 GTM274" }
+
+  - name: Physics
+    zh: 物理
+    groups:
+      - name: Mechanics, optics and electromagnetism
+        zh: 力学、光学与电磁学
+        items:
+          - { id: "1wfy94", title: "物理学大题典 · 力学", by: "习题集" }
+          - { id: "gr8sej", title: "物理学大题典 · 光学", by: "习题集" }
+          - { id: "zcdxou", title: "新概念物理教程 · 电磁学", by: "赵凯华、陈熙谋" }
+      - name: Quantum mechanics and interdisciplinary problems
+        zh: 量子力学与交叉学科
+        items:
+          - { id: "ajwf5n", title: "现代量子力学", by: "樱井纯", tags: "Sakurai" }
+          - { id: "yj73a8", title: "Quantum Mechanics and Geometry", tags: "量子力学与几何" }
+          - { id: "lrrdzn", title: "交叉学科作业题", by: "习题集" }
+
+  - name: AI & Computer Science
+    zh: 人工智能与计算机科学
+    groups:
+      - name: Machine learning
+        zh: 机器学习
+        items:
+          - { id: "kuqv5u", title: "动手深度学习 · PyTorch", by: "第 2 版", tags: "Dive into Deep Learning 第二版" }
+          - { id: "wpn7fy", title: "LeeDL Tutorial", by: "v1.2.4", tags: "李宏毅 深度学习" }
+      - name: Data science
+        zh: 数据科学
+        items:
+          - { id: "vpmpoc", title: "The Kaggle Book", by: "Banachewicz & Massaron", tags: "数据分析 竞赛" }
+          - { id: "l1t60q", title: "Mathematical Foundations of Data Science", by: "Hrycej et al.", tags: "数学基础 Bermeitinger" }
+          - { id: "4uox60", title: "数据库系统概论", by: "第 6 版", tags: "数据库 第六版" }
+      - name: Computer architecture and theory
+        zh: 计算机组成与理论
+        items:
+          - { id: "lhabwl", title: "计算机组成与设计", by: "原书第 5 版", tags: "第五版 体系结构" }
+          - { id: "2eevnl", title: "Complexity Dichotomies", tags: "复杂性 二分定理 TCS" }
+
+links:
+  - { title: "USTC 数学课程往年试卷", url: "https://ustcmathexam.github.io/" }
+  - { title: "王作勤老师的主页", url: "http://staff.ustc.edu.cn/~wangzuoq/" }
+  - { title: "数学课程录像 · tysunseven", url: "https://tysunseven.github.io/video/index.html" }
+  - { title: "USTC 课程资料簿", url: "https://ustcguide.gitbook.io/coursedata" }

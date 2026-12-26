@@ -94,12 +94,7 @@ I am an algorithm intern on the [Sciencepedia team at DP Technology](#internship
 - <span class="date">Sep 2023 – Present</span> **University of Science and Technology of China**, School of the Gifted Young.<br>
   B.S. in Applied Mathematics, expected July 2027.
 
-## <span aria-hidden="true">📚</span> Study Materials
-{: #study-materials}
+## <span id="study-materials" aria-hidden="true">📚</span> Math Notes
+{: #math-notes}
 
-I keep a [collection of study materials in Chinese]({{ site.author.notes }}), organized by subject.
-
-- [Analysis and partial differential equations]({{ site.author.notes }}categories/math-analysis/)
-- [Geometry and topology]({{ site.author.notes }}categories/math-geometry/)
-- [Probability and stochastic processes]({{ site.author.notes }}categories/math-probability/)
-- [Physics]({{ site.author.notes }}categories/physics/) and [computer science]({{ site.author.notes }}categories/ai-cs/)
+{% include notes.html %}

@@ -1,0 +1,58 @@
+<div class="notes" id="notes-catalogue" role="region" aria-labelledby="math-notes">
+  <div class="notes-tools" hidden>
+    <div class="notes-query">
+      <i class="fas fa-fw" aria-hidden="true">&#xf002;</i>
+      <input type="search" id="notes-search" aria-label="Search by title, author or topic" placeholder="Search titles, authors or topics" autocomplete="off" spellcheck="false">
+      <button type="button" id="notes-clear" aria-label="Clear search" hidden>×</button>
+    </div>
+    <output for="notes-search" id="notes-total" aria-live="polite"></output>
+    <button type="button" id="notes-toggle">Expand all</button>
+  </div>
+  <div id="notes-results">
+    {% for subject in site.data.notes.subjects %}
+      {% assign count = 0 %}
+      {% for group in subject.groups %}
+        {% assign count = count | plus: group.items.size %}
+      {% endfor %}
+      <details class="notes-subject">
+        <summary>
+          <span class="subject-label">{{ subject.name | escape }} <span class="subject-translation" lang="zh-Hans">{{ subject.zh }}</span></span>
+          <span class="subject-count">{{ count }}</span>
+        </summary>
+        {% for group in subject.groups %}
+          <section class="notes-group">
+            <h3>{{ group.name | escape }} <span lang="zh-Hans">{{ group.zh }}</span></h3>
+            <ul>
+              {% for item in group.items %}
+                <li data-tags="{{ item.tags | escape }}">
+                  <a class="note-link" href="https://easylink.cc/{{ item.id }}" target="_blank" rel="noopener noreferrer">
+                    <span class="note-title">{{ item.title | escape }}</span>
+                    {% if item.by %}<span class="note-by">{{ item.by | escape }}</span>{% endif %}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endfor %}
+      </details>
+    {% endfor %}
+    <p id="notes-empty" hidden>No matching files. Try another title, author or subject.</p>
+  </div>
+
+  <h3>Course websites</h3>
+  <ul class="course-links" lang="zh-Hans">
+    {% for link in site.data.notes.links %}
+      <li><a href="{{ link.url | escape }}" rel="noopener noreferrer" target="_blank">{{ link.title }} <span aria-hidden="true">↗</span></a></li>
+    {% endfor %}
+  </ul>
+
+  <dialog id="notes-reader" aria-labelledby="reader-title">
+    <div class="reader-nav">
+      <strong id="reader-title"></strong>
+      <a id="reader-original" target="_blank" rel="noopener noreferrer">EasyLink ↗</a>
+      <form method="dialog"><button aria-label="Close reader" autofocus>×</button></form>
+    </div>
+    <p class="reader-help">For archived files, select <strong lang="zh-Hans">开始解冻</strong> in the viewer to restore access.</p>
+    <div id="reader-frame"></div>
+  </dialog>
+</div>

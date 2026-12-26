@@ -1,0 +1,166 @@
+.notes {
+  [hidden] { display: none !important; }
+  button {
+    background: none;
+    color: $link-color;
+    font: inherit;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    &:hover { text-decoration: underline; }
+    &:focus-visible { outline: 2px solid $link-color; outline-offset: 2px; }
+  }
+  .notes-tools {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 1.05rem 0;
+  }
+  .notes-query {
+    display: flex;
+    align-items: center;
+    flex: 1 1 18rem;
+    padding: 0 .7em;
+    gap: .5em;
+    border: 1px solid #cdd3da;
+    border-radius: 5px;
+    color: #697480;
+    &:focus-within { outline: 2px solid $link-color; outline-offset: 1px; }
+    i { font-size: .85rem; }
+    input[type=search] {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      padding: .65rem 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font: inherit;
+      color: $text-color;
+      &::placeholder { color: #6a727b; }
+    }
+    #notes-clear { font-size: 1.4em; width: 1em; text-decoration: none; }
+  }
+  #notes-total, #notes-toggle { font-size: .93em; white-space: nowrap; }
+  #notes-total { color: #596470; font-variant-numeric: tabular-nums; }
+  #notes-toggle { min-width: 5em; color: $link-color; text-align: right; }
+  #notes-empty { padding: 1rem 0; }
+  .notes-subject {
+    border-bottom: 1px solid #e5e8eb;
+    &:first-child { border-top: 1px solid #e5e8eb; }
+    summary {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: .8em;
+      padding: .95em .3em;
+      line-height: 1.4;
+      cursor: pointer;
+      list-style: none;
+      &::-webkit-details-marker { display: none; }
+      &:before {
+        content: "";
+        display: block;
+        flex: 0 0 auto;
+        width: .43em;
+        height: .43em;
+        border-right: 2px solid;
+        border-bottom: 2px solid;
+        transform: rotate(-45deg);
+        color: #6b7c8d;
+      }
+      &:hover { color: $link-color; background-color: #f7f9fb; }
+    }
+    &[open] summary {
+      color: $link-color;
+      &:before { transform: rotate(45deg) translateY(-.12em); color: inherit; }
+    }
+  }
+  .subject-translation, .notes-group h3 span {
+    margin-left: .7em;
+    font-weight: 400;
+    color: #646e7a;
+    font-size: .89em;
+  }
+  .subject-count { margin-left: auto; padding-right: .3rem; font-weight: 400; color: #5e6975; font-variant-numeric: tabular-nums; }
+  .notes-group {
+    padding-left: 1.6rem;
+    margin-bottom: 1.15rem;
+    h3 { font-size: 1em; margin: .3em 0 .35em; line-height: 1.5; }
+    ul { margin: 0; list-style-type: none; padding: 0; }
+    li { margin: 0; }
+    .note-link {
+      display: flex;
+      gap: 1em;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: .36rem .6rem .36rem 0;
+      text-decoration: none;
+      &:hover { background: #f7f9fb; }
+    }
+    .note-title { text-decoration: underline; }
+    .note-by { text-align: right; color: #616c76; font-size: .92em; flex-shrink: 0; max-width: 42%; }
+  }
+  .course-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55em 1.4em;
+    padding: 0;
+    list-style: none;
+    li { margin-bottom: 0; }
+    span { display: inline-block; font-size: .85em; }
+  }
+}
+html.reading-notes { overflow: hidden; }
+#notes-reader {
+  width: 94vw;
+  height: 92vh;
+  height: 92dvh;
+  max-width: 1120px;
+  max-height: 100%;
+  padding: 0;
+  margin: auto;
+  background: white;
+  color: $text-color;
+  border: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  &:not([open]) { display: none; }
+  &[open] { display: flex; flex-direction: column; }
+  &::backdrop { background: rgba(17,27,40,.65); }
+  .reader-nav {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    padding: .66rem 1rem;
+    strong { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    a { font-size: .9rem; white-space: nowrap; }
+    button { width: 2rem; height: 2rem; font: 1.7rem/1 Arial, sans-serif; text-decoration: none; color: $text-color; }
+  }
+  .reader-help { margin: 0; font-size: .9rem; padding: 0 1rem .75rem; color: #556371; }
+  #reader-frame { flex: 1; min-height: 0; background: #f5f7fa; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+}
+@media (max-width: 640px) {
+  .notes {
+    .notes-query { flex-basis: 100%; }
+    .notes-tools { gap: .65em 1em; margin-bottom: .65em; }
+    #notes-toggle { margin-left: auto; }
+    .subject-translation { display: block; margin: .2em 0 0; }
+    .notes-group {
+      padding-left: .8rem;
+      .note-link { display: block; padding: .42rem 0; }
+      .note-by { display: block; text-align: left; font-size: .88em; max-width: 100%; }
+    }
+    .course-links { display: grid; }
+  }
+  #notes-reader {
+    width: 100vw;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    .reader-nav { gap: .55em; padding-right: .6em; }
+  }
+}
