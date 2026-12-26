@@ -2,8 +2,11 @@
 {% assign my_name = me | prepend: '<strong>' | append: '</strong>' %}
 <ul class="papers">
 {% for paper in include.papers %}
+  {% assign author_end = paper.authors | slice: -1 %}
+  {% assign title_end = paper.title | slice: -1 %}
   <li>
-    {{ paper.authors | escape | replace: me, my_name }}. “{{ paper.title | escape }}”
+    {{ paper.authors | escape | replace: me, my_name }}{% unless author_end == '.' %}.{% endunless %}
+    “{{ paper.title | escape }}{% unless title_end == '?' or title_end == '!' or title_end == '.' %}.{% endunless %}”
     {% if paper.venue %}<em>{{ paper.venue | escape }}</em>{% if paper.detail %}, {% endif %}{% endif %}{{ paper.detail | escape }}.
     {% if paper.equal %}<small>(*Equal contribution)</small>{% endif %}
     {% if paper.doi %}<span class="paper-link">[<a href="https://doi.org/{{ paper.doi }}" aria-label="DOI for {{ paper.title | escape }}">DOI</a>]</span>{% endif %}
