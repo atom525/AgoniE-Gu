@@ -61,7 +61,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid $link-color; outline
   .sidebar.sticky { top: 6.25rem; }
   .author__urls-wrapper { display: block; }
 }
-@media (max-width: 1030px) {
+@media (max-width: 1140px) {
   .masthead__inner-wrap { padding: .5em 1em; }
   .greedy-nav .visible-links li:not(:first-child) { display: none; }
   .mobile-nav {

@@ -5,11 +5,13 @@ main:
     url: "#news"
   - title: Publications
     url: "#publications"
+  - title: Research Experience
+    url: "#experience"
+  - title: Internships
+    url: "#internships"
   - title: Honors and Awards
     url: "#honors-and-awards"
   - title: Education
     url: "#education"
-  - title: Research Experience
-    url: "#experience"
   - title: Study Materials
     url: "#study-materials"
