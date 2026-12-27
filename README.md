@@ -24,7 +24,7 @@ The catalogue is part of the homepage. Each record in `_data/notes.yml` has a st
 
 Verified PDFs are stored in a private Cloudflare R2 bucket under `notes/<id>.pdf`. The read-only Worker serves the files listed in its catalogue. After checking the public download and byte ranges, add the ID, page count and file size to `_data/note_files.yml`. The reader uses the original EasyLink for IDs awaiting migration. Keep storage credentials and PDF backups outside this repository.
 
-Opening a file displays it on the current page. Desktop browsers use their built-in PDF reader. On small screens or browsers without PDF support, the site loads a local copy of [Mozilla PDF.js](https://mozilla.github.io/pdf.js/) on demand. The Download link retrieves the original file.
+Opening a file displays it on the current page using a local copy of [Mozilla PDF.js](https://mozilla.github.io/pdf.js/) loaded on demand. Use the arrow buttons or keyboard to browse pages, enter a page number to jump, or zoom in on formulas. The Download link retrieves the original file.
 
 ## Local preview
 
@@ -50,6 +50,6 @@ Add any other edited files explicitly before committing. Check the [Pages build]
 
 ## Credits
 
-The mobile reader uses PDF.js 5.7.284 under the [Apache License 2.0](assets/pdfjs/LICENSE). Font, character mapping and decoder licenses are included with their respective files.
+The inline reader uses PDF.js 5.7.284 under the [Apache License 2.0](assets/pdfjs/LICENSE). Font, character mapping and decoder licenses are included with their respective files.
 
 Adapted from Yi Ren’s [AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io) under the [MIT License](LICENSE), with the compact publication list inspired by [Yuechun Sun’s homepage](https://etha-sun.github.io/). The template draws on [academicpages](https://github.com/academicpages/academicpages.github.io) and [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes). The bundled [Font Awesome Free fonts](assets/fonts/LICENSE.txt) have their own license.

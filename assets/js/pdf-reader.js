@@ -1,4 +1,4 @@
-// Loaded only when a PDF is opened on a small screen or without a built-in viewer.
+// Render a single page on demand without relying on the browser's PDF plug-in.
 export async function readPDF(host, url, library, signal) {
   if (signal.aborted) return
   const assets = new URL(library, document.baseURI).href
@@ -8,7 +8,7 @@ export async function readPDF(host, url, library, signal) {
   const loading = pdfjs.getDocument({
     url, rangeChunkSize: 256 * 1024, disableStream: true, disableAutoFetch: true,
     cMapUrl: assets + 'cmaps/', cMapPacked: true, standardFontDataUrl: assets + 'standard_fonts/',
-    wasmUrl: assets + 'wasm/', isEvalSupported: false, maxImageSize: 32000000
+    wasmUrl: assets + 'wasm/', isEvalSupported: false
   })
   let current = 1
   let zoom = 1
@@ -56,9 +56,9 @@ export async function readPDF(host, url, library, signal) {
       if (page && page !== p) page.cleanup()
       page = p
       const dims = p.getViewport({ scale: 1 })
-      const width = Math.max(1, scroll.clientWidth - 12) * zoom
+      const width = Math.min(840, Math.max(1, host.clientWidth - (host.clientWidth > 640 ? 32 : 12))) * zoom
       const scaleLimit = Math.sqrt(6500000 / (dims.width * dims.height))
-      const viewport = p.getViewport({ scale: Math.min(scaleLimit, width / dims.width * Math.min(devicePixelRatio || 1, 2)) })
+      const viewport = p.getViewport({ scale: Math.min(scaleLimit, width / dims.width * 2) })
       const canvas = document.createElement('canvas')
       canvas.width = Math.ceil(viewport.width)
       canvas.height = Math.ceil(viewport.height)
@@ -84,13 +84,23 @@ export async function readPDF(host, url, library, signal) {
     input.blur()
     if (Number(input.value) !== current) show(Number(input.value))
   }
-  let lastWidth = scroll.clientWidth
+  document.addEventListener('keydown', event => {
+    if (event.target === input || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return
+    if (event.key === 'ArrowRight' && current < doc.numPages) {
+      event.preventDefault()
+      show(current + 1)
+    } else if (event.key === 'ArrowLeft' && current > 1) {
+      event.preventDefault()
+      show(current - 1)
+    }
+  }, { signal })
+  let lastWidth = host.clientWidth
   observer = new ResizeObserver(() => {
-    if (scroll.clientWidth && scroll.clientWidth !== lastWidth) {
-      lastWidth = scroll.clientWidth
+    if (host.clientWidth && host.clientWidth !== lastWidth) {
+      lastWidth = host.clientWidth
       show(current)
     }
   })
-  observer.observe(scroll)
+  observer.observe(host)
   await show(1)
 }
