@@ -1,0 +1,30 @@
+# Add an ID only after verifying its public PDF and byte ranges.
+base: https://agonie-gu-notes.agonie-gu.workers.dev/notes
+files:
+  "7qo47j": { pages: 29, size: "246 KiB" }
+  "tslvvk": { pages: 376, size: "67.5 MiB" }
+  "6ih3ag": { pages: 130, size: "22.5 MiB" }
+  "tzsgb8": { pages: 767, size: "11.5 MiB" }
+  "nk71hn": { pages: 326, size: "1.6 MiB" }
+  "jv17ef": { pages: 398, size: "2.9 MiB" }
+  "djgshz": { pages: 423, size: "2.3 MiB" }
+  "2ehum7": { pages: 431, size: "364.2 MiB" }
+  "4g7cau": { pages: 329, size: "49.0 MiB" }
+  "ringsg": { pages: 358, size: "76.2 MiB" }
+  "5hr6a8": { pages: 442, size: "8.1 MiB" }
+  "hkneoy": { pages: 423, size: "7.4 MiB" }
+  "czk67g": { pages: 671, size: "57.1 MiB" }
+  "3iuite": { pages: 351, size: "2.3 MiB" }
+  "20o0r2": { pages: 107, size: "865 KiB" }
+  "q3qur2": { pages: 352, size: "41.0 MiB" }
+  "yw3hbr": { pages: 358, size: "66.6 MiB" }
+  "iq5t3g": { pages: 403, size: "72.2 MiB" }
+  "n4z6fq": { pages: 290, size: "1.4 MiB" }
+  "6j9u8f": { pages: 212, size: "7.8 MiB" }
+  "2h0pky": { pages: 208, size: "1.2 MiB" }
+  "svk6oi": { pages: 257, size: "3.5 MiB" }
+  "a301c3": { pages: 38, size: "653 KiB" }
+  "m2qy13": { pages: 529, size: "2.7 MiB" }
+  "hh2ypo": { pages: 107, size: "1.2 MiB" }
+  "1qxs09": { pages: 608, size: "30.1 MiB" }
+  "wsjd7x": { pages: 282, size: "2.3 MiB" }

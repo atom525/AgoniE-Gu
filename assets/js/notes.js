@@ -72,8 +72,45 @@
   find('.notes-tools').hidden = false
   filter()
 
-  // Each file keeps its original URL as a fallback for browsers without dialog support.
+  // Standard links remain usable without JavaScript or dialog support.
   if (typeof reader.showModal !== 'function') return
+  let release = () => {}
+  const scriptBase = new URL('.', document.currentScript.src)
+  function showFile(link, title) {
+    const direct = Boolean(link.dataset.pdf)
+    const original = find('#reader-original')
+    const download = find('#reader-download')
+    original.href = link.href
+    original.textContent = direct ? 'PDF ↗' : 'EasyLink ↗'
+    original.setAttribute('aria-label', direct ? 'Open PDF in a new tab' : 'Open EasyLink in a new tab')
+    download.hidden = !direct
+    if (direct) download.href = link.href + '?download'
+    else download.removeAttribute('href')
+    find('.reader-help').hidden = direct
+    find('#reader-info').textContent = direct ? link.dataset.pdf + ' pages · ' + link.dataset.size : ''
+    if (direct && (!navigator.pdfViewerEnabled || matchMedia('(max-width: 760px), (pointer: coarse)').matches)) {
+      const host = document.createElement('div')
+      host.className = 'pdf-mobile'
+      host.textContent = 'Loading PDF…'
+      mount.replaceChildren(host)
+      const abort = new AbortController()
+      release = () => abort.abort()
+      import(new URL('pdf-reader.js', scriptBase).href)
+        .then(module => module.readPDF(host, link.href, reader.dataset.library, abort.signal))
+        .catch(() => {
+          if (!abort.signal.aborted) host.textContent = 'Preview unavailable. Use the PDF link above to open the file.'
+        })
+      return
+    }
+    const frame = document.createElement('iframe')
+    frame.title = title
+    // Chromium blocks its PDF viewer in sandboxed frames. Keep the sandbox on share pages.
+    if (!direct) frame.setAttribute('sandbox', 'allow-downloads allow-same-origin allow-scripts allow-forms allow-popups')
+    frame.referrerPolicy = 'no-referrer'
+    frame.allowFullscreen = true
+    frame.src = link.href
+    mount.replaceChildren(frame)
+  }
   root.querySelectorAll('.note-link').forEach(link => link.setAttribute('aria-haspopup', 'dialog'))
   root.addEventListener('click', event => {
     const link = event.target.closest('.note-link')
@@ -81,18 +118,13 @@
     event.preventDefault()
     const title = link.querySelector('.note-title').textContent
     find('#reader-title').textContent = title
-    find('#reader-original').href = link.href
-    const frame = document.createElement('iframe')
-    frame.title = title
-    frame.setAttribute('sandbox', 'allow-downloads allow-same-origin allow-scripts allow-forms allow-popups')
-    frame.referrerPolicy = 'no-referrer'
-    frame.allowFullscreen = true
-    frame.src = link.href
-    mount.replaceChildren(frame)
     reader.showModal()
+    showFile(link, title)
     document.documentElement.classList.add('reading-notes')
   })
   reader.addEventListener('close', () => {
+    release()
+    release = () => {}
     mount.replaceChildren()
     document.documentElement.classList.remove('reading-notes')
   })

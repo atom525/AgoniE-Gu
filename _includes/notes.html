@@ -24,8 +24,13 @@
             <h3>{{ group.name | escape }} <span lang="zh-Hans">{{ group.zh }}</span></h3>
             <ul>
               {% for item in group.items %}
+                {% assign pdf = site.data.note_files.files[item.id] %}
                 <li data-tags="{{ item.tags | escape }}">
+                  {% if pdf %}
+                  <a class="note-link" data-pdf="{{ pdf.pages }}" data-size="{{ pdf.size }}" href="{{ site.data.note_files.base }}/{{ item.id }}.pdf" target="_blank" rel="noopener noreferrer">
+                  {% else %}
                   <a class="note-link" href="https://easylink.cc/{{ item.id }}" target="_blank" rel="noopener noreferrer">
+                  {% endif %}
                     <span class="note-title">{{ item.title | escape }}</span>
                     {% if item.by %}<span class="note-by">{{ item.by | escape }}</span>{% endif %}
                   </a>
@@ -46,10 +51,12 @@
     {% endfor %}
   </ul>
 
-  <dialog id="notes-reader" aria-labelledby="reader-title">
+  <dialog id="notes-reader" aria-labelledby="reader-title" data-library="{{ '/assets/pdfjs/' | relative_url }}">
     <div class="reader-nav">
       <strong id="reader-title"></strong>
-      <a id="reader-original" target="_blank" rel="noopener noreferrer">EasyLink ↗</a>
+      <span id="reader-info"></span>
+      <a id="reader-download" download hidden>Download</a>
+      <a id="reader-original" target="_blank" rel="noopener noreferrer">Open ↗</a>
       <form method="dialog"><button aria-label="Close reader" autofocus>×</button></form>
     </div>
     <p class="reader-help">For archived files, select <strong lang="zh-Hans">开始解冻</strong> in the viewer to restore access.</p>

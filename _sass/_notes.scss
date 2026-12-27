@@ -139,9 +139,31 @@ html.reading-notes { overflow: hidden; }
     button { width: 2rem; height: 2rem; font: 1.7rem/1 Arial, sans-serif; text-decoration: none; color: $text-color; }
   }
   .reader-help { margin: 0; font-size: .9rem; padding: 0 1rem .75rem; color: #556371; }
-  #reader-frame { flex: 1; min-height: 0; background: #f5f7fa; }
+  #reader-info { color: #556371; font-size: .84rem; white-space: nowrap; }
+  #reader-info:empty { display: none; }
+  #reader-frame { flex: 1; min-height: 0; overflow: hidden; background: #f5f7fa; }
   iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .pdf-mobile { display: flex; flex-direction: column; height: 100%; text-align: center; color: #44576c; }
+  .pdf-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .25rem;
+    padding: .25rem 0;
+    background: #eef2f6;
+    font-size: .95rem;
+    form { margin: 0; white-space: nowrap; }
+    input { width: 3.55rem; padding: .25rem .12rem; text-align: center; font: inherit; border: 1px solid #bcc9d3; border-radius: 3px; }
+    button { font: 1.5rem/1 Arial,sans-serif; min-width: 2.55rem; min-height: 2.6rem; text-decoration: none; }
+    button:disabled { cursor: default; opacity: .36; }
+  }
+  .pdf-scroll {
+    flex: 1; overflow: auto; min-height: 0; overscroll-behavior: contain;
+    canvas { display: block; margin: 6px auto; max-width: none; height: auto; background: white; }
+    p { margin: 1rem; }
+  }
 }
+@media (max-width: 760px) { #notes-reader #reader-info { display: none; } }
 @media (max-width: 640px) {
   .notes {
     .notes-query { flex-basis: 100%; }
